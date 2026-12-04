@@ -1,0 +1,217 @@
+:root{
+    --bg: #f4f3ec;
+    --brown: #4a3f2e;
+    --text: #222;
+    --muted: #8a8a85;
+    --line: #222;
+    --img-bg: #e6e9eb;
+}
+
+/* body{
+    background-color: rgb(126, 141, 141);
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    grid-template-rows: repeat(5,1fr);
+    grid-template-areas:
+    "head head"
+    "imgtop des1"
+    "cards1 cards1"
+    "des2 imgmain "
+    "cards2 cards2";
+    
+} */
+ body{
+    background-color: var(--bg);    
+    color: var(--text);
+    padding: 0;
+    margin: 0;
+    display: grid;
+    /* ****************** */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* يعنى اى */
+    grid-template-rows: auto;
+    grid-template-areas:
+        "head head"
+        "imgtop des1"
+        "cards1 cards1"
+        "des2 imgmain"
+        "cards2 cards2";
+    row-gap: 20px;
+    column-gap: 0;
+}
+div{
+    background-color: var(--bg);
+    width: 100%;
+    box-sizing: border-box;
+
+}
+.header         {grid-area:head;height: 100px;
+text-transform: uppercase;
+text-align: center;
+flex-direction: column;
+
+}    
+.header h1{
+    color: var(--brown);
+}
+.links{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 10%;
+    width: 60%;
+    margin: 0% auto;
+}
+a{
+    text-decoration: none;
+    vertical-align: middle;
+    color: var(--text);
+}
+.imgtop{
+    position: relative;
+    grid-area:imgtop ;height: 300px;}
+.imgtop :nth-child(1){
+    position: absolute;
+    width: 52%;
+    height: 90%;
+}
+.imgtop :nth-child(2){
+    position: absolute;
+    width: 15%;
+    bottom:5%;
+    left: 45%;
+    z-index: 1;
+}
+.imgtop :nth-child(3){
+    position: absolute;
+    height:79% ;
+    width: 47%;
+    right: 0%;
+}
+
+
+.des1{grid-area:des1 ;height: 300px;}
+.des1 p{
+    font-size: 60px;
+    line-height: 90%;
+    margin-left: 10%;
+    word-spacing: 0.5%;
+    letter-spacing: 20%;
+    color: var(--brown);
+}
+.des1 p small{
+    display:block;
+    font-size: 20px;
+    line-height: 20px;
+        word-spacing: 0%;
+    letter-spacing: 0%;
+    color: var(--text);
+
+}
+
+
+
+.cards1{grid-area: cards1;height: 390px;padding:  0% 2%;display: flex;flex-direction: row;flex-wrap: nowrap;
+overflow-x:auto ;
+overflow-y: hidden;
+}
+.cards1 .card,.cards2 .card{
+    height: 95%;
+    width: 250px;
+    line-height: 90%;
+    flex-shrink: 0;
+width: 220px;
+margin: 5% 5% 0% 0%;
+
+}
+.cards1 .card img ,.cards2 .card img{
+    width:70%;
+    height: 35%;
+    margin: 1% auto;
+    display: block;
+    background-color: var(--img-bg);
+}
+.cards1 .card :nth-child(3),.cards2 .card :nth-child(3){
+    color: var(--muted);
+}
+.cards1 .card :nth-child(5),.cards2 .card :nth-child(5) {
+    background-color: transparent;
+    color: var(--text);
+    width: 90%;
+    border: 1px solid var(--line);
+    display: block;
+    text-align: center;
+    margin: auto;
+    padding:2.5% ;
+}
+
+
+
+
+.imgmain{grid-area:imgmain;height:500px;}
+.imgmain :nth-child(1){
+    height: 100%;
+    width: 80%;
+    margin-left: 12%;
+}
+
+
+
+.des2{grid-area:des2 ;height: 500px;padding-left:10%;}
+.des2 :nth-child(1){
+    font-size: 45PX;
+    color: var(--brown);
+}
+.des2 :nth-child(2){
+    font-size: 18PX;
+    width: 500px;
+    color: var(--text);
+}
+
+
+
+.cards2{grid-area:cards2 ;height: 400px;position: relative; display: flex;flex-direction: row;flex-wrap: nowrap;
+overflow-x: auto;
+overflow-y:hidden;}
+.cards2 h1{
+    position: absolute;
+    top: -5%;
+    right: 44%;
+    color: var(--brown);
+}
+.cards2 h5{
+    position: absolute;
+    right: 40.5%;
+    top: 4%;
+    color: var(--text);
+}
+.cards2 .img2{position: sticky;
+height: 100%;
+width: 20%;
+left: 0%;}
+/* ===== hover ===== */
+
+a:hover{
+    color: wheat;
+    background-color: #4a3f2e;
+}
+
+/* زرار add to bag (الأقوى عشان كده بيغلب a:hover) */
+.cards1 .card :nth-child(5),.cards2 .card :nth-child(5){
+    transition: color 0.2s, background-color 0.2s;
+}
+.cards1 .card :nth-child(5):hover,.cards2 .card :nth-child(5):hover{
+    background-color: var(--line);
+    color: var(--bg);
+}
+
+/* اسم المنتج يتلون لما تقف على الكارت */
+.cards1 .card:hover :nth-child(2),.cards2 .card:hover :nth-child(2){
+    color: var(--brown);
+}
+/* التصنيف (Egypt Delivery) يغمق شوية */
+.cards1 .card:hover :nth-child(3),.cards2 .card:hover :nth-child(3){
+    color: var(--text);
+}
